@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amura Agri-Life Farms | Own Your Farm. Access a Living Ecosystem.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:#182416;--deep:#1e2e1b;--mid:#2d4a28;--sage:#6b9060;
+  --pale:#b5cfa8;--cream:#f4efe4;--warm:#faf7f1;--parch:#ede5cf;
+  --gold:#c49a38;--glt:#e8c96a;--gpale:#f5e5a8;--earth:#7a5c38;
+  --charcoal:#181816;--txt:#1c1c18;--tmid:#3a3830;--tlt:#787060;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:'Jost',sans-serif;background:var(--warm);color:var(--txt);overflow-x:hidden;cursor:none}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ 
+/* CURSOR */
+.cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+.cur-dot{width:7px;height:7px;background:var(--glt);border-radius:50%;transform:translate(-50%,-50%)}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(232,201,106,.4);border-radius:50%;transform:translate(-50%,-50%);transition:transform .2s ease,width .25s,height .25s}
+ 
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:24px clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;transition:padding .5s,background .5s;background:rgba(24,36,22,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+#nav.solid{background:rgba(24,36,22,1);backdrop-filter:blur(14px);padding:14px clamp(20px,5vw,72px);border-bottom:1px solid rgba(255,255,255,.1)}
+#hero{padding-top:110px;}
+#hero .hi{padding-top:0;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;letter-spacing:.07em;color:#fff;display:flex;flex-direction:column;line-height:1.1}
+.nav-brand span{font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:var(--glt);font-family:'Jost',sans-serif;font-weight:300;display:none}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;letter-spacing:.07em;color:#fff;display:flex;flex-direction:column;line-height:1.1}
+.nav-brand span{font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:var(--glt);font-family:'Jost',sans-serif;font-weight:300;display:none}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:300;transition:color .3s}
+.nav-links a:hover{color:var(--glt)}
+.nav-btn{border:1px solid var(--gold);color:var(--glt);padding:9px 22px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400;transition:all .3s}
+.nav-btn:hover{background:var(--gold);color:var(--forest)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{display:block;width:24px;height:1px;background:#fff;transition:all .3s}
+ 
+/* MOBILE NAV */
+.mnav{position:fixed;top:0;right:-100%;width:80vw;max-width:320px;height:100vh;background:var(--forest);z-index:900;padding:72px 36px;transition:right .4s ease;display:flex;flex-direction:column;gap:28px;border-left:1px solid rgba(255,255,255,.07)}
+.mnav.open{right:0}
+.mnav a{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--cream);font-weight:400;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:14px;transition:color .3s}
+.mnav-close{position:absolute;top:22px;right:20px;color:#fff;font-size:1.3rem;cursor:pointer}
+.nov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:850;opacity:0;pointer-events:none;transition:opacity .3s}
+.nov.show{opacity:1;pointer-events:all}
+ 
+/* REVEAL */
+.r{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+ 
+/* TOKENS */
+.lbl{font-size:.63rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:400;display:block;margin-bottom:16px}
+.lbl-lt{color:var(--pale)}
+.ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4.2vw,3.7rem);font-weight:400;line-height:1.1;color:var(--forest);margin-bottom:22px}
+.ttl em{font-style:italic;color:var(--mid)}
+.ttl-lt{color:var(--cream)}.ttl-lt em{color:var(--glt)}
+.lead{font-size:clamp(.86rem,1.05vw,1.02rem);font-weight:300;line-height:1.95;color:var(--tmid)}
+.lead-lt{color:rgba(255,255,255,.62)}
+.btn{display:inline-block;padding:14px 34px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:all .35s;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--forest)}.btn-gold:hover{background:var(--glt);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.38);color:#fff;background:transparent}.btn-ghost:hover{border-color:var(--glt);color:var(--glt)}
+.btn-ghost-dk{border:1px solid rgba(24,36,22,.35);color:var(--forest);background:transparent}.btn-ghost-dk:hover{border-color:var(--gold);color:var(--gold)}
+ 
+/* S1 HERO */
+#hero{height:100vh;min-height:620px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hbg{position:absolute;inset:0;background:linear-gradient(170deg,rgba(8,18,7,.6) 0%,rgba(8,18,7,.28) 45%,rgba(8,18,7,.82) 100%),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&q=85') center/cover no-repeat}
+.hbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,transparent 35%,rgba(4,10,4,.6) 100%)}
+.hi{position:relative;z-index:2;text-align:center;padding:0 clamp(16px,4vw,40px);max-width:1040px}
+.hpre{font-size:.63rem;letter-spacing:.36em;text-transform:uppercase;color:var(--glt);font-weight:300;margin-bottom:24px;opacity:0;animation:fuUp .9s ease .2s forwards}
+.hh1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.7rem,7vw,6.2rem);font-weight:400;color:#fff;line-height:1.05;margin-bottom:20px;opacity:0;animation:fuUp .9s ease .45s forwards}
+.hh1 em{font-style:italic;color:var(--pale)}
+.hsub{font-size:clamp(.86rem,1.15vw,1.06rem);font-weight:300;color:rgba(255,255,255,.73);line-height:1.85;max-width:600px;margin:0 auto 18px;opacity:0;animation:fuUp .9s ease .7s forwards}
+.hpill{display:inline-flex;align-items:center;gap:10px;background:rgba(201,154,56,.17);border:1px solid rgba(201,154,56,.38);color:var(--glt);padding:10px 26px;font-size:.76rem;letter-spacing:.17em;text-transform:uppercase;margin:8px 0 8px;opacity:0;animation:fuUp .9s ease .88s forwards}
+.hpill strong{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;color:var(--gpale);letter-spacing:0}
+.hbtns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fuUp .9s ease 1.08s forwards}
+.hstats{display:flex;justify-content:center;margin-top:52px;border-top:1px solid rgba(255,255,255,.09);opacity:0;animation:fuUp .9s ease 1.3s forwards;flex-wrap:wrap}
+.hs{padding:24px 36px;text-align:center;border-right:1px solid rgba(255,255,255,.09);flex:1;min-width:120px;max-width:200px}
+.hs:last-child{border-right:none}
+.hsn{font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--glt);font-weight:400;line-height:1}
+.hsl{font-size:.6rem;text-transform:uppercase;letter-spacing:.17em;color:rgba(255,255,255,.42);margin-top:6px;font-weight:300}
+.scue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;text-align:center;opacity:0;animation:fadeIn 1s ease 2s forwards}
+.scue span{display:block;font-size:.57rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:10px;font-weight:300}
+.sbar{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,255,255,.38),transparent);margin:0 auto;animation:spulse 2.2s ease infinite}
+ 
+/* S2 SHIFT */
+#shift{padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,100px);align-items:center;max-width:1380px;margin:0 auto}
+.shv{position:relative}
+.shimg{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.shbadge{position:absolute;bottom:38px;left:-32px;background:var(--forest);color:var(--cream);padding:26px 30px}
+.shbadge strong{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--glt);display:block;font-weight:400}
+.shbadge span{font-size:.65rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.48)}
+.shpills{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+.shp{display:flex;align-items:flex-start;gap:14px;padding:18px 22px;background:var(--cream);border-left:3px solid var(--sage);transition:border-color .3s,transform .3s}
+.shp:hover{border-color:var(--gold);transform:translateX(5px)}
+.shp-icon{font-size:1.35rem;min-width:26px}
+.shp-body strong{display:block;color:var(--forest);font-size:.92rem;margin-bottom:4px}
+.shp-body span{font-size:.82rem;color:var(--tlt);font-weight:300;line-height:1.7}
+ 
+/* S3 CONCEPT */
+#concept{background:var(--forest);padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px)}
+.con-inner{max-width:1180px;margin:0 auto}
+.con-head{text-align:center;margin-bottom:64px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.dc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:clamp(32px,5vw,58px) clamp(24px,4vw,48px);position:relative;overflow:hidden;transition:background .4s}
+.dc:hover{background:rgba(255,255,255,.08)}
+.dc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.dcn{font-family:'Cormorant Garamond',serif;font-size:5.5rem;color:rgba(255,255,255,.04);position:absolute;top:14px;right:22px;line-height:1;font-weight:300}
+.dci{font-size:2rem;margin-bottom:20px}
+.dct{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--cream);margin-bottom:14px;font-weight:400}
+.dcl{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.dcl li{display:flex;align-items:flex-start;gap:11px;font-size:.86rem;color:rgba(255,255,255,.6);font-weight:300;line-height:1.7}
+.dcl li::before{content:'✦';color:var(--gold);font-size:.53rem;margin-top:5px}
+.dpill{display:inline-block;margin-top:26px;background:rgba(201,154,56,.13);border:1px solid rgba(201,154,56,.28);color:var(--glt);padding:7px 18px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+.cnote{text-align:center;margin-top:56px;padding:32px;background:rgba(201,154,56,.06);border:1px solid rgba(201,154,56,.18)}
+.cnote p{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--cream);font-weight:300;font-style:italic}
+.cnote p em{font-style:normal;color:var(--glt)}
+ 
+/* S4 FOOD FOREST */
+#forest{padding:0;overflow:hidden}
+.ffh{height:60vh;position:relative;background-image:linear-gradient(to bottom,transparent 28%,rgba(8,18,7,.92) 100%),url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=80');background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.fftxt{padding:clamp(28px,5vw,56px) clamp(20px,6vw,90px)}
+.fff{display:grid;grid-template-columns:repeat(4,1fr);background:var(--parch);gap:1px}
+.ff{background:var(--warm);padding:clamp(26px,4vw,46px) clamp(18px,3vw,34px);border-bottom:3px solid transparent;transition:border-color .35s,background .35s}
+.ff:hover{border-color:var(--gold);background:var(--cream)}
+.ff-ic{font-size:1.9rem;margin-bottom:14px}
+.ff-t{font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--forest);margin-bottom:9px;font-weight:500}
+.ff-p{font-size:.83rem;color:var(--tlt);line-height:1.8;font-weight:300}
+.ffbar{background:var(--forest);padding:20px clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ffbar-t{font-size:.78rem;color:rgba(255,255,255,.6);font-weight:300;letter-spacing:.06em}
+.ffbar-t strong{color:var(--glt);font-weight:400}
+ 
+/* S5 FARM LIFE */
+#farmlife{background:var(--parch);padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px)}
+.fl-inner{max-width:1380px;margin:0 auto}
+.fl-head{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-bottom:58px;align-items:end}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{position:relative;overflow:hidden;cursor:pointer}
+.fc img{width:100%;height:270px;object-fit:cover;display:block;transition:transform .7s ease}
+.fc:hover img{transform:scale(1.09)}
+.fov{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,22,10,.88) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.fov-ic{font-size:1.4rem;margin-bottom:6px}
+.fov-t{font-family:'Cormorant Garamond',serif;font-size:1.28rem;color:#fff;font-weight:400}
+.fov-s{font-size:.66rem;color:var(--pale);letter-spacing:.14em;text-transform:uppercase;margin-top:3px;font-weight:300}
+.fl-foot{margin-top:44px;text-align:center;padding:28px;background:var(--forest)}
+.fl-foot p{font-family:'Cormorant Garamond',serif;font-size:1.42rem;color:var(--cream);font-weight:300;font-style:italic}
+.fl-foot em{font-style:normal;color:var(--glt)}
+ 
+/* S6 OIL MILL */
+#oilmill{display:grid;grid-template-columns:1fr 1fr;min-height:560px;overflow:hidden}
+.omimg{position:relative;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1560493676-04071c5f467b?w=900&q=80');background-size:cover;background-position:center;min-height:560px}
+.omimg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,var(--deep) 100%)}
+.omcon{background:var(--deep);padding:clamp(56px,8vw,100px) clamp(32px,6vw,76px);display:flex;flex-direction:column;justify-content:center}
+.ombadge{display:inline-flex;align-items:center;gap:13px;margin-top:38px;padding:16px 24px;background:rgba(201,154,56,.1);border:1px solid rgba(201,154,56,.24)}
+.ombadge-icon{font-size:1.9rem}
+.ombadge-t strong{display:block;color:var(--glt);font-size:.75rem;letter-spacing:.17em;text-transform:uppercase}
+.ombadge-t em{font-size:.7rem;color:rgba(255,255,255,.42);font-style:normal;margin-top:2px;display:block}
+.htags{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.htag{padding:6px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.14em;text-transform:uppercase}
+ 
+/* S7 LOCATION */
+#location{padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px);background:var(--warm)}
+.loc-inner{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:start}
+.loclist{margin-top:36px;display:flex;flex-direction:column}
+.li{display:flex;gap:22px;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--parch)}
+.li:last-child{border-bottom:none}
+.lin{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-weight:400;line-height:1;min-width:30px}
+.lic strong{display:block;color:var(--forest);font-weight:500;font-size:.92rem;margin-bottom:4px}
+.lic span{font-size:.82rem;color:var(--tlt);font-weight:300;line-height:1.75}
+.nimz-box{background:var(--forest);padding:36px}
+.nimz-t{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--cream);margin-bottom:6px;font-weight:400}
+.nimz-s{font-size:.7rem;color:var(--glt);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.nstats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.ns{background:rgba(255,255,255,.04);padding:18px;border:1px solid rgba(255,255,255,.07)}
+.ns-v{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--glt);font-weight:400}
+.ns-k{font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.38);margin-top:3px}
+.nimz-n{font-size:.82rem;color:rgba(255,255,255,.52);font-weight:300;line-height:1.8}
+.ablock{margin-top:18px;background:var(--cream);padding:28px;border-top:3px solid var(--gold)}
+.ab-t{font-family:'Cormorant Garamond',serif;font-size:1.22rem;color:var(--forest);margin-bottom:12px;font-weight:500}
+.ablist{display:flex;flex-direction:column;gap:9px}
+.abl{display:flex;gap:10px;align-items:flex-start;font-size:.83rem;color:var(--tmid);font-weight:300;line-height:1.6}
+.abl::before{content:'↑';color:var(--gold);font-weight:600}
+ 
+/* S8 NATURE */
+#nature{background:var(--mid);padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px);text-align:center}
+.nat-head{max-width:640px;margin:0 auto 64px}
+.ngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;max-width:1160px;margin:0 auto;background:rgba(255,255,255,.07)}
+.nc{background-color:rgba(255,255,255,.03);padding:44px 28px;text-align:center;border-bottom:3px solid transparent;transition:border-color .35s;min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.nc:hover{border-color:var(--sage)}
+.nc-ic{font-size:2.5rem;margin-bottom:16px}
+.nc-t{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream);margin-bottom:9px;font-weight:400}
+.nc-p{font-size:.82rem;color:rgba(255,255,255,.48);line-height:1.8;font-weight:300}
+.ntag{margin-top:56px;font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2.4vw,1.9rem);color:rgba(255,255,255,.32);font-weight:300;font-style:italic}
+.ntag em{color:var(--glt);font-style:normal}
+ 
+/* S9 ESTATE */
+#estate{padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px);background:var(--warm)}
+.est-inner{max-width:1380px;margin:0 auto}
+.egrid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(36px,6vw,84px);align-items:start;margin-top:54px}
+.eimg{width:100%;aspect-ratio:5/4;object-fit:cover}
+.especs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--parch);margin-top:1px}
+.es{background:var(--cream);padding:18px;text-align:center}
+.es-v{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);font-weight:400}
+.es-k{font-size:.58rem;text-transform:uppercase;letter-spacing:.13em;color:var(--tlt);margin-top:3px;font-weight:300}
+.efs{display:flex;flex-direction:column}
+.ef{display:flex;gap:20px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--parch)}
+.ef:last-child{border-bottom:none}
+.ef-ic{font-size:1.4rem;min-width:34px}
+.ef-b strong{display:block;color:var(--forest);font-weight:500;font-size:.92rem;margin-bottom:4px}
+.ef-b span{font-size:.82rem;color:var(--tlt);font-weight:300;line-height:1.75}
+.bopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.bo{background:var(--forest);padding:36px 20px;text-align:center;transition:background .3s,transform .3s,box-shadow .3s;cursor:pointer;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bo:hover{background:var(--mid);transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.25)}
+.bo-ic{font-size:3rem;margin-bottom:14px}
+.bo-t{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);font-weight:400;letter-spacing:.04em}
+ 
+/* S10 PRICING */
+#pricing{background:var(--forest);padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px)}
+.pr-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:72px;align-items:start}
+.pcard{background:rgba(255,255,255,.04);border:1px solid rgba(201,154,56,.28);padding:clamp(32px,5vw,56px) clamp(24px,4vw,46px);position:relative;overflow:hidden}
+.pcard::before{content:'EARLY INVESTOR';position:absolute;top:16px;right:-40px;background:var(--gold);color:var(--forest);font-size:.56rem;letter-spacing:.2em;padding:7px 50px;transform:rotate(45deg);font-weight:600;text-transform:uppercase}
+.pc-lbl{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pale);margin-bottom:14px;display:block}
+.pc-p{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5.5vw,4.8rem);color:var(--glt);font-weight:300;line-height:1}
+.pc-u{font-size:.73rem;color:rgba(255,255,255,.33);letter-spacing:.14em;margin:9px 0 32px}
+.pc-inc{border-top:1px solid rgba(255,255,255,.07);padding-top:28px}
+.pc-ih{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pale);margin-bottom:16px}
+.pc-it{display:flex;gap:11px;align-items:flex-start;padding:8px 0;font-size:.85rem;color:rgba(255,255,255,.65);font-weight:300;border-bottom:1px solid rgba(255,255,255,.04)}
+.pc-it::before{content:'✦';color:var(--gold);font-size:.53rem;margin-top:4px}
+.pc-btns{display:flex;flex-direction:column;gap:11px;margin-top:32px}
+.ctbl{width:100%;border-collapse:collapse}
+.ctbl td,.ctbl th{padding:13px 16px;font-size:.82rem;font-weight:300;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.58);text-align:left}
+.ctbl th{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pale);font-weight:400;border-bottom:1px solid rgba(255,255,255,.14)}
+.ctbl .hr td{color:var(--glt);background:rgba(201,154,56,.08)}
+.prnote{margin-top:22px;padding:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:.81rem;color:rgba(255,255,255,.48);line-height:1.8;font-weight:300}
+.prnote em{color:var(--glt);font-style:italic}
+ 
+/* S11 WHY */
+#why{padding:clamp(80px,10vw,130px) clamp(20px,6vw,90px);background:var(--cream)}
+.why-inner{max-width:1380px;margin:0 auto}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:58px}
+.wc{background:var(--warm);padding:clamp(28px,4vw,46px) clamp(22px,3vw,38px);border-left:3px solid var(--sage);transition:border-color .35s,transform .35s,box-shadow .35s}
+.wc:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 18px 45px rgba(0,0,0,.08)}
+.wc-ic{font-size:2rem;margin-bottom:16px}
+.wc-t{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--forest);margin-bottom:11px;font-weight:500}
+.wc-p{font-size:.84rem;color:var(--tlt);line-height:1.85;font-weight:300}
+.wkv{margin-top:56px;background:var(--forest);padding:36px clamp(24px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.wkv-t{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,1.9vw,1.5rem);color:var(--cream);font-weight:300;font-style:italic}
+.wkv-t em{font-style:normal;color:var(--glt)}
+ 
+/* S12 LIFESTYLE */
+#lifestyle{padding:0;overflow:hidden}
+.lsmosaic{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:50vh 50vh;height:100vh}
+.lsimg{position:relative;overflow:hidden}
+.lsimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.lsimg:hover img{transform:scale(1.06)}
+.lsimg-tall{grid-row:1/3}
+.lstxt{background:var(--forest);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,56px)}
+.lstxt p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.1vw,1.72rem);color:var(--cream);font-weight:300;line-height:1.55;font-style:italic}
+.lstxt p em{font-style:normal;color:var(--glt)}
+.lstxt.alt{background:var(--deep)}
+ 
+/* S13 CTA */
+#cta{padding:clamp(96px,13vw,160px) clamp(20px,6vw,90px);text-align:center;background:linear-gradient(rgba(7,14,7,.8),rgba(7,14,7,.74)),url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1800&q=80') center/cover}
+.cta-inner{max-width:780px;margin:0 auto}
+.cta-urg{display:inline-flex;align-items:center;gap:9px;background:rgba(201,154,56,.13);border:1px solid rgba(201,154,56,.3);color:var(--glt);padding:9px 26px;font-size:.66rem;letter-spacing:.23em;text-transform:uppercase;margin-bottom:28px}
+.cta-urg .dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:blink 1.6s infinite}
+.cta-btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.cta-contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);margin-top:64px;border-top:1px solid rgba(255,255,255,.1);padding-top:48px}
+.cc{padding:0 clamp(10px,2vw,22px);border-right:1px solid rgba(255,255,255,.1)}
+.cc:last-child{border-right:none}
+.cc-l{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.34);margin-bottom:7px}
+.cc-v{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream);font-weight:400}
+.cc-v a{color:inherit;transition:color .3s}
+.cc-v a:hover{color:var(--glt)}
+ 
+/* FOOTER */
+footer{background:var(--charcoal);padding:36px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.05)}
+.fb{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(255,255,255,.38);letter-spacing:.05em}
+.fb span{color:var(--glt)}
+.flinks{display:flex;gap:24px}
+.flinks a{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.28);transition:color .3s}
+.flinks a:hover{color:var(--glt)}
+.fdisc{font-size:.66rem;color:rgba(255,255,255,.22);line-height:1.7;font-weight:300;max-width:540px;text-align:right}
+ 
+
+/* STICKY BAR: Always pinned at bottom on mobile */
+.sbar-btn {
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: var(--forest);
+  padding: 0;
+  border-top: 1px solid rgba(255,255,255,.09);
+  box-shadow: 0 -2px 16px rgba(0,0,0,0.12);
+}
+.sbar-btn .sbar-call, .sbar-btn .sbar-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: none;
+  outline: none;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+}
+.sbar-btn .sbar-call {
+  background: transparent;
+  color: #fff;
+  flex: 1;
+  border-right: 1.5px solid rgba(255,255,255,0.13);
+  font-size: 1.1rem;
+  font-family: 'Jost',sans-serif;
+  position: relative;
+}
+.sbar-btn .sbar-call span {
+  font-size: 1.5em;
+  margin-right: 12px;
+  filter: grayscale(0.7) brightness(1.2);
+}
+.sbar-btn .sbar-book {
+  background: var(--gold);
+  color: var(--forest);
+  flex: 2;
+  font-family: 'Jost',sans-serif;
+  font-size: 1.15rem;
+  border: none;
+}
+@media (min-width: 769px) {
+  .sbar-btn { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .sbar-btn {
+    display: flex !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    background: var(--forest);
+    padding: 0;
+    border-top: 1px solid rgba(255,255,255,.09);
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.12);
+    will-change: transform;
+    transition: none;
+  }
+  body { padding-bottom: 60px !important; }
+}
+ 
+/* MODAL */
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(7px)}
+.mover.show{opacity:1;pointer-events:all}
+.modal{background:var(--warm);max-width:540px;width:90%;padding:clamp(32px,5vw,56px);position:relative;transform:translateY(28px);transition:transform .35s;max-height:90vh;overflow-y:auto}
+.mover.show .modal{transform:none}
+.mcl{position:absolute;top:16px;right:16px;font-size:1.1rem;color:var(--tlt);cursor:pointer;transition:color .3s;background:none;border:none}
+.mcl:hover{color:var(--forest)}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--forest);margin-bottom:7px;font-weight:400}
+.modal .msub{font-size:.85rem;color:var(--tlt);margin-bottom:26px;line-height:1.7}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tlt);font-weight:400}
+.fg input,.fg select,.fg textarea{border:1px solid var(--parch);background:var(--cream);padding:12px 15px;font-family:'Jost',sans-serif;font-size:.88rem;color:var(--txt);outline:none;transition:border-color .3s;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg textarea{resize:vertical;min-height:80px}
+.fsubmit{width:100%;margin-top:8px;background:var(--forest);color:var(--cream);padding:15px;font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;cursor:pointer;border:none;transition:background .3s}
+.fsubmit:hover{background:var(--mid)}
+.fsuccess{display:none;text-align:center;padding:16px 0}
+.fsuccess .fsi{font-size:2.8rem;margin-bottom:14px}
+.fsuccess h4{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--forest);margin-bottom:9px}
+.fsuccess p{font-size:.85rem;color:var(--tlt)}
+ 
+/* KEYFRAMES */
+@keyframes fuUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spulse{0%,100%{opacity:.48;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.18)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+ 
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .dgrid{grid-template-columns:1fr}
+  .fff{grid-template-columns:1fr 1fr}
+  .ngrid{grid-template-columns:1fr 1fr}
+  .pr-inner{grid-template-columns:1fr;gap:36px}
+  .wgrid{grid-template-columns:1fr 1fr}
+  .loc-inner{grid-template-columns:1fr;gap:36px}
+  .egrid{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:768px){
+  #nav .nav-links{display:none}
+  .burger{display:flex}
+  #shift{grid-template-columns:1fr;gap:0;padding:60px 20px}
+  .shbadge{left:14px;bottom:14px}
+  #oilmill{grid-template-columns:1fr}
+  .omimg{min-height:260px}
+  .wgrid{grid-template-columns:1fr}
+  .lsmosaic{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
+  .lsimg,.lsimg-tall{grid-row:auto;height:54vw}
+  .fl-head{grid-template-columns:1fr;gap:24px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fff{grid-template-columns:1fr}
+  .ngrid{grid-template-columns:1fr 1fr}
+  .hstats{flex-wrap:wrap}
+  .hs{min-width:130px}
+  .cta-contacts{grid-template-columns:1fr 1fr}
+  .cc{border-right:none;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:18px;margin-bottom:9px}
+  .bopts{grid-template-columns:1fr 1fr}
+  .especs{grid-template-columns:1fr 1fr}
+  .nstats{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .fdisc{text-align:left}
+  #cta{padding-bottom:80px}
+
+  /* NAV MOBILE FIX */
+  #nav{justify-content:center;}
+  #nav .nav-brand span{display:block !important;}
+  #nav .nav-brand{font-size:.9rem;letter-spacing:.08em;align-items:center;text-align:center;}
+  #nav .burger{position:absolute;right:20px;top:22px;}
+  #hero{padding-top:90px;}
+  .hi{padding-top:44px;}
+}
+@media(max-width:480px){
+  .fgrid{grid-template-columns:1fr}
+  .ngrid{grid-template-columns:1fr}
+  .cta-contacts{grid-template-columns:1fr}
+  .wgrid{grid-template-columns:1fr}
+  .hstats .hs{max-width:50%}
+}
+</style>
+</head>
+<body>
+ 
+<!-- CURSOR -->
+<div class="cur" id="cOuter"><div class="cur-ring" id="cRing"></div></div>
+<div class="cur" id="cInner"><div class="cur-dot" id="cDot"></div></div>
+ 
+<!-- MOBILE OVERLAY + NAV -->
+<div class="nov" id="nov" onclick="closeMNav()"></div>
+<div class="mnav" id="mnav">
+  <button class="mnav-close" onclick="closeMNav()">✕</button>
+  <a href="#shift" onclick="closeMNav()">The Shift</a>
+  <a href="#concept" onclick="closeMNav()">Concept</a>
+  <a href="#forest" onclick="closeMNav()">Food Forest</a>
+  <a href="#farmlife" onclick="closeMNav()">Farm Life</a>
+  <a href="#oilmill" onclick="closeMNav()">Heritage</a>
+  <a href="#location" onclick="closeMNav()">Location</a>
+  <a href="#estate" onclick="closeMNav()">Estate</a>
+  <a href="#pricing" onclick="closeMNav()">Pricing</a>
+  <a href="#why" onclick="closeMNav()">Why Amura</a>
+</div>
+ 
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" style="flex-direction:column;align-items:center;text-align:center">
+    AMURA AGRI-LIFE
+  </div>
+  <ul class="nav-links">
+    <li><a href="#shift">The Shift</a></li>
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#forest">Food Forest</a></li>
+    <li><a href="#farmlife">Farm Life</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#why">Why Amura</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="openMNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+ 
+<!-- ═══ S1: HERO ═══ -->
+<section id="hero">
+  <div class="hbg"></div>
+  <div class="hi">
+    <div class="hpre" style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:24px">
+      <span style="font-size:.85rem;letter-spacing:.32em;text-transform:uppercase;color:var(--glt);font-family:'Jost',sans-serif;font-weight:300;display:block;margin-bottom:6px">Food Forest Membership</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.8rem);font-weight:500;letter-spacing:.07em;color:#fff;line-height:1.1">AMURA AGRI-LIFE</span>
+    </div>
+    <h1 class="hh1">Own Your Farm.<br><em>Access a Living Ecosystem.</em></h1>
+    <p class="hsub">A 50-acre gated farm community near Zaheerabad with 1200 Sq. Yd Farm Estates and exclusive access to a 5-Acre Managed Food Forest.</p>
+    <div class="hpill">Starting at <strong>₹60 Lakhs</strong></div>
+    <div class="hstats">
+      <div class="hs"><div class="hsn">50</div><div class="hsl">Acres · Gated</div></div>
+      <div class="hs"><div class="hsn">1200</div><div class="hsl">Sq. Yd / Estate</div></div>
+      <div class="hs"><div class="hsn">5 Ac</div><div class="hsl">Managed Food Forest</div></div>
+      <div class="hs"><div class="hsn">₹60L</div><div class="hsl">Starting Price</div></div>
+    </div>
+  </div>
+  <div class="scue"><span>Scroll to explore</span><div class="sbar"></div></div>
+</section>
+ 
+<!-- ═══ S2: THE SHIFT ═══ -->
+<section id="shift">
+  <div class="shv r">
+    <img class="shimg" src="https://www.santiamestates.com/blog/admin/assets/img/post/image_2025-04-30-12-43-48_68121b0442490.jpg" alt="You own your farm — private farm estate">
+    <div class="shbadge"><strong>50 Acres</strong><span>Alive · Managed · Yours</span></div>
+  </div>
+  <div>
+    <span class="lbl r">The Shift</span>
+    <h2 class="ttl r d1">From Buying Land →<br><em>To Living the Land.</em></h2>
+    <p class="lead r d2">Most farm plots give you empty land. You visit occasionally… and maintain everything yourself. Irregular labour, seasonal headaches, unclear boundaries. That's the old model.</p>
+    <p class="lead r d3" style="margin-top:18px">At Amura, we've changed that. You own your farm — fully, legally, completely yours. And you gain access to a professionally managed natural ecosystem that is alive and thriving even when you are not there.</p>
+    <div class="shpills">
+      <div class="shp r d3">
+        <div class="shp-icon">🏡</div>
+        <div class="shp-body"><strong>You own your farm</strong><span>1200 sq. yd of titled, legally clear, infrastructure-ready private land. Entirely yours, forever.</span></div>
+      </div>
+      <div class="shp r d4">
+        <div class="shp-icon">🌳</div>
+        <div class="shp-body"><strong>You access a living ecosystem</strong><span>A 5-acre food forest, managed by professionals, accessible through community membership.</span></div>
+      </div>
+      <div class="shp r d5">
+        <div class="shp-icon">😌</div>
+        <div class="shp-body"><strong>A place alive — even when you aren't</strong><span>The land grows richer, the forest matures, and your investment compounds — without you lifting a finger.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ S3: CONCEPT ═══ -->
+<section id="concept">
+  <div class="con-inner">
+    <div class="con-head">
+      <span class="lbl lbl-lt r">The Concept</span>
+      <h2 class="ttl ttl-lt r d1">A Dual Ownership Model.<br><em>Rare. Powerful. Yours.</em></h2>
+      <p class="lead lead-lt r d2" style="max-width:560px;margin:0 auto">Two things most farm projects can't offer together — private independence and shared abundance, perfectly balanced.</p>
+    </div>
+    <div class="dgrid">
+      <div class="dc r d2">
+        <div class="dcn">01</div>
+        <div class="dci">🏡</div>
+        <div class="dct">Your Private Farm Estate</div>
+        <p class="lead lead-lt">Your land. Your rules. Your legacy. A gated, fenced, infrastructure-ready plot with full legal title — designed for personal freedom and flexible use.</p>
+        <ul class="dcl">
+          <li>1200 Sq. Yd dedicated private plot</li>
+          <li>Build your own farmhouse or weekend retreat</li>
+          <li>Personal space — completely your way</li>
+          <li>Full legal title, clear documentation</li>
+        </ul>
+        <div class="dpill">Private Ownership · Clear Title</div>
+      </div>
+      <div class="dc r d3">
+        <div class="dcn">02</div>
+        <div class="dci">🌳</div>
+        <div class="dct">The 5-Acre Food Forest</div>
+        <p class="lead lead-lt">Company-owned and maintained by professionals. A shared community asset accessible exclusively to Amura plot owners through membership.</p>
+        <ul class="dcl">
+          <li>Company-owned, professionally maintained</li>
+          <li>Permaculture-inspired design &amp; management</li>
+          <li>Exclusive access via community membership</li>
+          <li>Grows richer and more valuable with time</li>
+        </ul>
+        <div class="dpill">Membership Access · Zero Burden</div>
+      </div>
+    </div>
+    <div class="cnote r d4">
+      <p>"You enjoy all the benefits of a thriving farm ecosystem — <em>without any operational burden.</em>"</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ S4: FOOD FOREST ═══ -->
+<section id="forest" style="padding:0">
+  <div class="ffh">
+    <div class="fftxt">
+      <span class="lbl lbl-lt r">The 5-Acre Food Forest · Heart of Amura</span>
+      <h2 class="ttl ttl-lt r d1">A Living Ecosystem.<br><em>Not Just a Feature.</em></h2>
+      <p class="lead lead-lt r d2" style="max-width:540px;margin-bottom:0">A company-owned, professionally managed food forest designed to provide natural abundance, farm experiences, and a shared green retreat — accessible exclusively to plot owners.</p>
+    </div>
+  </div>
+  <div class="fff">
+    <div class="ff r"><div class="ff-ic">🌿</div><div class="ff-t">Multi-Layer Fruit Forest</div><p class="ff-p">Permaculture-inspired layered planting — native species, medicinal herbs, fruit trees, and seasonal crops forming a biodiverse, self-sustaining ecosystem.</p></div>
+    <div class="ff r d1"><div class="ff-ic">🚶</div><div class="ff-t">Walking Trails</div><p class="ff-p">Stone-laid paths through the forest canopy — perfect for morning walks, family exploration, and meditative solitude beneath the green cover.</p></div>
+    <div class="ff r d2" style="background-image:linear-gradient(rgba(10,25,10,.72),rgba(10,25,10,.72)),url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80');background-size:cover;background-position:center;min-height:200px;"><div class="ff-ic">🪑</div><div class="ff-t" style="color:var(--cream)">Shaded Sit-Outs</div><p class="ff-p" style="color:rgba(255,255,255,.72)">Bamboo and timber seating nooks placed thoughtfully within the forest — cool, quiet, and completely at peace with the natural surroundings.</p></div>
+    <div class="ff r d3"><div class="ff-ic">🌾</div><div class="ff-t">Calm, Immersive Environment</div><p class="ff-p">Native and seasonal plantations creating an immersive, restorative natural environment accessible exclusively to Amura community members.</p></div>
+  </div>
+  <div class="ffbar r">
+    <div class="ffbar-t"><strong>Exclusively accessible</strong> to Amura plot owners through community membership — professionally maintained, zero effort from you.</div>
+    <button class="btn btn-gold" onclick="openModal()">Book a Visit to See It</button>
+  </div>
+</section>
+ 
+<!-- ═══ S5: FARM LIFE ═══ -->
+<section id="farmlife">
+  <div class="fl-inner">
+    <div class="fl-head">
+      <div>
+        <span class="lbl r">Shared Farm Experiences</span>
+        <h2 class="ttl r d1">Experience Farming —<br><em>Without Managing It.</em></h2>
+      </div>
+      <p class="lead r d2">As an Amura member, you gain access to a curated farm ecosystem — professionally run so you simply experience the joy, freshness, and abundance. Never the headache.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fc r"><img src="https://images.pexels.com/photos/422218/pexels-photo-422218.jpeg?cs=srgb&dl=pexels-matthiaszomer-422218.jpg&fm=jpg" alt="Dairy Farm"><div class="fov"><div class="fov-ic">🥛</div><div class="fov-t">Dairy Farm</div><div class="fov-s">Fresh milk · Traditional Indian livestock care</div></div></div>
+      <div class="fc r d1"><img src="https://static.wixstatic.com/media/65dc18_085b3846ed2344a3b2e7f08ff9fa7c7b~mv2.png/v1/fill/w_640,h_396,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/65dc18_085b3846ed2344a3b2e7f08ff9fa7c7b~mv2.png" alt="Goat Farm"><div class="fov"><div class="fov-ic">🐐</div><div class="fov-t">Goat Farm</div><div class="fov-s">Free-range · Sustainable Indian ecosystem</div></div></div>
+      <div class="fc r d2"><img src="https://moggs.in/wp-content/uploads/2022/10/Web-1920-%E2%80%93-2-1536x864.jpg" alt="Fish Farming"><div class="fov"><div class="fov-ic">🐟</div><div class="fov-t">Fish Farming</div><div class="fov-s">Traditional Indian pond aquaculture</div></div></div>
+      <div class="fc r d3"><img src="https://www.shutterstock.com/image-photo/white-brown-rabbit-eats-grain-600nw-2668689703.jpg" alt="Small Animal Zone"><div class="fov"><div class="fov-ic">🦆</div><div class="fov-t">Small Animal Zone</div><div class="fov-s">Ducks · Rabbits · Eco-friendly farm life</div></div></div>
+      <div class="fc r d4"><img src="https://c8.alamy.com/comp/EGBG08/madhya-pradesh-india-village-farmer-hut-home-in-the-middle-of-mustard-EGBG08.jpg" alt="Village Farm"><div class="fov"><div class="fov-ic">🌾</div><div class="fov-t">Village Farm</div><div class="fov-s">Traditional Indian farming · Cultural roots</div></div></div>
+      <div class="fc r d5"><img src="https://cdn-assets.alltrails.com/static-map/production/location/cities/us-massachusetts-indian-orchard-19298-20210416081453000000000-1200x630-3-41618644232.jpg" alt="Orchard"><div class="fov"><div class="fov-ic">🍋</div><div class="fov-t">Orchard Walks</div><div class="fov-s">Mangoes · Guava · Banana · Citrus</div></div></div>
+    </div>
+    <div class="fl-foot r"><p>"A complete farm-to-life experience — <em>curated, managed, and waiting for you.</em>"</p></div>
+  </div>
+</section>
+ 
+<!-- ═══ S6: OIL MILL / CULTURAL ═══ -->
+<div id="oilmill">
+  <div class="omimg"></div>
+  <div class="omcon">
+    <span class="lbl lbl-lt r">Cultural Experience · Tradition Meets Sustainability</span>
+    <h2 class="ttl ttl-lt r d1">The Bull-Driven<br><em>Cold Pressed Oil Mill.</em></h2>
+    <p class="lead lead-lt r d2">At the heart of Amura's community spaces sits a traditional bull-driven cold-pressed oil mill — a living tribute to generations of Telangana and Andhra agrarian wisdom. Watch sesame, groundnut, and coconut transform into pure, unrefined oil.</p>
+    <p class="lead lead-lt r d3" style="margin-top:16px">Not just farming — <em style="font-style:italic;color:var(--glt)">a return to roots.</em></p>
+    <div class="ombadge r d4">
+      <div class="ombadge-icon">🐂</div>
+      <div class="ombadge-t"><strong>Traditional Bull-Driven Mill</strong><em>Cold-pressed · Chemical-free · Community run</em></div>
+    </div>
+    <div class="htags r d5">
+      <div class="htag">Traditional Method</div>
+      <div class="htag">Telangana Heritage</div>
+      <div class="htag">Chemical-Free</div>
+      <div class="htag">Experiential</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══ S7: LOCATION ═══ -->
+<section id="location">
+  <div class="loc-inner">
+    <div>
+      <span class="lbl r">Location Advantage</span>
+      <h2 class="ttl r d1">Near Zaheerabad —<br><em>The Next Growth Hub.</em></h2>
+      <p class="lead r d2">Strategically located near a major upcoming industrial corridor. Far enough to breathe. Close enough to benefit from rapid infrastructure growth.</p>
+      <div class="loclist">
+        <div class="li r d2"><div class="lin">01</div><div class="lic"><strong>NIMZ Industrial Corridor</strong><span>National Investment &amp; Manufacturing Zone — ₹15,000+ Cr planned investment, ~2 lakh employment potential, and large-scale industrial ecosystem development.</span></div></div>
+        <div class="li r d3"><div class="lin">02</div><div class="lic"><strong>Rapid Infrastructure Growth</strong><span>Roads, utilities, and connectivity upgrades across the Zaheerabad corridor — raising land demand and accelerating value appreciation.</span></div></div>
+        <div class="li r d4"><div class="lin">03</div><div class="lic"><strong>Hyderabad Connectivity</strong><span>Well-connected via NH 65 — a smooth drive that makes weekend visits effortless for Hyderabad residents.</span></div></div>
+        <div class="li r d5"><div class="lin">04</div><div class="lic"><strong>Early Investor Timing</strong><span>Land prices here today reflect what Shankarpally and Mokila looked like a decade ago. The trajectory is unmistakable.</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="nimz-box r d2">
+        <div class="nimz-s">NIMZ · Key Facts</div>
+        <div class="nimz-t">National Investment &amp; Manufacturing Zone</div>
+        <div class="nstats">
+          <div class="ns"><div class="ns-v">₹15K Cr+</div><div class="ns-k">Planned Investment</div></div>
+          <div class="ns"><div class="ns-v">~2 Lakh</div><div class="ns-k">Employment Potential</div></div>
+          <div class="ns"><div class="ns-v">Large</div><div class="ns-k">Industrial Ecosystem</div></div>
+          <div class="ns"><div class="ns-v">High</div><div class="ns-k">Land Value Growth</div></div>
+        </div>
+        <p class="nimz-n">The NIMZ effect on surrounding land is historically consistent — residential and farmland values rise sharply as employment zones develop. Amura sits directly in this growth arc.</p>
+      </div>
+      <div class="ablock r d3">
+        <div class="ab-t">What This Means for You</div>
+        <div class="ablist">
+          <div class="abl">Rapid infrastructure growth in the corridor</div>
+          <div class="abl">Rising land demand from workers and businesses</div>
+          <div class="abl">Strong long-term appreciation potential</div>
+          <div class="abl">Early entry before market discovery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ S8: NATURE ADVANTAGE ═══ -->
+<section id="nature">
+  <div class="nat-head">
+    <span class="lbl lbl-lt r">Nature Advantage</span>
+    <h2 class="ttl ttl-lt r d1">Where Growth<br><em>Meets Peace.</em></h2>
+    <p class="lead lead-lt r d2">A rare combination — strong investment thesis AND a genuinely restorative natural environment.</p>
+  </div>
+  <div class="ngrid">
+    <div class="nc r d1" style="background-image:linear-gradient(rgba(8,20,18,.68),rgba(8,20,18,.68)),url('https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=800');background-size:cover;background-position:center;"><div class="nc-ic">🏞️</div><div class="nc-t">Scenic Countryside</div><p class="nc-p" style="color:rgba(255,255,255,.78)">Rolling farmland, open horizons, and the unhurried rhythm of rural Telangana — a complete antidote to city life.</p></div>
+    <div class="nc r d2"><div class="nc-ic">🌊</div><div class="nc-t">Close to Natural Lake</div><p class="nc-p">Proximity to natural water bodies ensures a cooler microclimate, higher biodiversity, and a more serene setting year-round.</p></div>
+    <div class="nc r d3" style="background-image:linear-gradient(rgba(8,16,6,.68),rgba(8,16,6,.68)),url('https://images.pexels.com/photos/2132126/pexels-photo-2132126.jpeg?auto=compress&cs=tinysrgb&w=800');background-size:cover;background-position:center;"><div class="nc-ic">🏡</div><div class="nc-t">Village Ecosystem</div><p class="nc-p" style="color:rgba(255,255,255,.78)">Surrounded by authentic village life — a living, breathing cultural context that enriches the farm experience meaningfully.</p></div>
+    <div class="nc r d4" style="background-image:linear-gradient(rgba(5,16,36,.58),rgba(5,16,36,.58)),url('https://images.pexels.com/photos/281260/pexels-photo-281260.jpeg?auto=compress&cs=tinysrgb&w=800');background-size:cover;background-position:center;"><div class="nc-ic">💨</div><div class="nc-t">Clean Air · Low Noise</div><p class="nc-p" style="color:rgba(255,255,255,.78)">Far from urban particulates. The air here carries the fragrance of rain-washed earth, open fields, and farm blossom.</p></div>
+  </div>
+  <p class="ntag r d4">A rare combination of <em>investment</em> + <em>lifestyle.</em></p>
+</section>
+ 
+<!-- ═══ S9: ESTATE ═══ -->
+<section id="estate">
+  <div class="est-inner">
+    <span class="lbl r">Your Farm Estate</span>
+    <h2 class="ttl r d1">Designed for Freedom<br><em>&amp; Flexibility.</em></h2>
+    <div class="egrid">
+      <div>
+        <img class="eimg r d1" src="https://previews.123rf.com/images/muralinathypr/muralinathypr1612/muralinathypr161200034/78003390-indian-farmer.jpg" alt="Farm estate">
+        <div class="especs">
+          <div class="es r d2"><div class="es-v">1200</div><div class="es-k">Sq. Yards</div></div>
+          <div class="es r d3"><div class="es-v">Gated</div><div class="es-k">Community</div></div>
+          <div class="es r d4"><div class="es-v">Clear</div><div class="es-k">Legal Title</div></div>
+          <div class="es r d5"><div class="es-v">50 Ac</div><div class="es-k">Total Spread</div></div>
+        </div>
+        <div style="margin-top:18px">
+          <div class="lbl r d3" style="margin-bottom:12px">Build Your Vision</div>
+          <div class="bopts">
+            <div class="bo r d3"><div class="bo-ic">🏠</div><div class="bo-t">Farmhouse</div></div>
+            <div class="bo r d4"><div class="bo-ic">🌿</div><div class="bo-t">Weekend Retreat</div></div>
+            <div class="bo r d5"><div class="bo-ic">🌳</div><div class="bo-t">Nature Home</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="efs">
+        <div class="ef r"><div class="ef-ic">🏗️</div><div class="ef-b"><strong>Fully Developed Layout</strong><span>Internal roads, compound fencing, electricity point, and water connection — infrastructure-ready from day one.</span></div></div>
+        <div class="ef r d1"><div class="ef-ic">🔐</div><div class="ef-b"><strong>Gated Community</strong><span>24/7 security with managed access. Professional estate team maintains all common areas and roads year-round.</span></div></div>
+        <div class="ef r d2"><div class="ef-ic">🌱</div><div class="ef-b"><strong>Fruit Plantations Included</strong><span>Each plot comes with a curated plantation starter — fruit trees and native species, ready to grow with you.</span></div></div>
+        <div class="ef r d3"><div class="ef-ic">🏡</div><div class="ef-b"><strong>Boundary Fencing</strong><span>Your plot is clearly demarcated with boundary fencing — no ambiguity, complete privacy, full ownership clarity.</span></div></div>
+        <div class="ef r d4"><div class="ef-ic">🌳</div><div class="ef-b"><strong>Food Forest Membership Included</strong><span>Every estate purchase includes lifetime membership access to the 5-acre managed food forest.</span></div></div>
+        <div class="ef r d5"><div class="ef-ic">📑</div><div class="ef-b"><strong>Clear Legal Title</strong><span>Full due diligence. Encumbrance-free, registered agricultural land with transparent documentation.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ S10: PRICING ═══ -->
+<section id="pricing">
+  <div class="pr-inner">
+    <div>
+      <span class="lbl lbl-lt r">Transparent Pricing</span>
+      <h2 class="ttl ttl-lt r d1">Simple. Transparent.<br><em>Valuable.</em></h2>
+      <p class="lead lead-lt r d2">One price. Comprehensive inclusions. You are not just buying land — you are entering a managed natural lifestyle system.</p>
+      <div style="margin-top:38px" class="r d3">
+        <span class="lbl lbl-lt" style="margin-bottom:10px">Comparable Value (Context)</span>
+        <table class="ctbl">
+          <thead><tr><th>Location</th><th>Area</th><th>Price / Sq. Yd</th></tr></thead>
+          <tbody>
+            <tr><td>Kokapet (City)</td><td>200 Sq. Yd</td><td>₹1.75L+</td></tr>
+            <tr><td>Mokila / Shankarpally</td><td>200 Sq. Yd</td><td>₹60K–85K</td></tr>
+            <tr class="hr"><td><strong>Amura · Zaheerabad</strong></td><td><strong>1200 Sq. Yd</strong></td><td><strong>~₹5,000</strong> + Food Forest Access</td></tr>
+          </tbody>
+        </table>
+        <div class="prnote">You are not just buying land — <em>you are entering a managed natural lifestyle system</em> that provides ecosystem access, shared farm experiences, and strong long-term appreciation potential.</div>
+      </div>
+    </div>
+    <div>
+      <div class="pcard r d2">
+        <span class="pc-lbl">Starting Investment · Early Investor Price</span>
+        <div class="pc-p">₹60L</div>
+        <div class="pc-u">Per 1200 Sq. Yard Private Farm Estate</div>
+        <div class="pc-inc">
+          <div class="pc-ih">What's Included</div>
+          <div class="pc-it">Developed farm plot — 1200 Sq. Yd</div>
+          <div class="pc-it">Plantation-ready fertile land</div>
+          <div class="pc-it">Gated infrastructure &amp; boundary fencing</div>
+          <div class="pc-it">Internal road access &amp; utilities</div>
+          <div class="pc-it">Food Forest lifetime membership access</div>
+          <div class="pc-it">Shared farm ecosystem access</div>
+          <div class="pc-it">Community estate management</div>
+          <div class="pc-it">Clear legal title documentation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ S11: WHY AMURA ═══ -->
+<section id="why">
+  <div class="why-inner">
+    <span class="lbl r">Why Amura</span>
+    <h2 class="ttl r d1">Not Just Another<br><em>Farm Plot Project.</em></h2>
+    <div class="wgrid">
+      <div class="wc r d1"><div class="wc-ic">🌳</div><div class="wc-t">5-Acre Managed Food Forest</div><p class="wc-p">Exclusive food forest access — the first of its kind in this market — professionally maintained and accessible only to Amura plot owners. No comparable project offers this.</p></div>
+      <div class="wc r d2"><div class="wc-ic">🤝</div><div class="wc-t">Shared Farming Ecosystem</div><p class="wc-p">Dairy, goat, fish, poultry, and vegetable farms — curated and managed for members. Experience farming at its finest without running operations.</p></div>
+      <div class="wc r d3"><div class="wc-ic">😌</div><div class="wc-t">No Maintenance Burden</div><p class="wc-p">Professional estate management keeps your land and community areas pristine — whether you visit weekly or once a year.</p></div>
+      <div class="wc r d4"><div class="wc-ic">📈</div><div class="wc-t">Strong Growth Location</div><p class="wc-p">NIMZ corridor proximity, NH 65 access, and Zaheerabad's rapid development make this one of the most strategically positioned investments near Hyderabad.</p></div>
+      <div class="wc r d5"><div class="wc-ic">💰</div><div class="wc-t">Lifestyle + Investment Combined</div><p class="wc-p">Unlike pure farmland or real estate, Amura delivers both — a genuinely enriching lifestyle asset that also appreciates significantly over time.</p></div>
+      <div class="wc r d6"><div class="wc-ic">🧬</div><div class="wc-t">Rare Concept in Hyderabad Market</div><p class="wc-p">No competing managed food forest farm community exists within 150 km of Hyderabad. First-mover advantage in a category the market is actively seeking.</p></div>
+    </div>
+    <div class="wkv r">
+      <div class="wkv-t">"Private Farm Ownership + Membership Access to a <em>Managed Food Forest.</em>"<br><span style="font-size:.68rem;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);font-family:'Jost',sans-serif;font-weight:300">— The Amura Positioning</span></div>
+      <button class="btn btn-gold" onclick="openModal()">I'm Interested</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══ S12: LIFESTYLE ═══ -->
+<section id="lifestyle">
+  <div class="lsmosaic">
+    <div class="lsimg lsimg-tall"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/India_Farming.jpg" alt="Farm view"></div>
+    <div class="lstxt"><span class="lbl lbl-lt">The Amura Life</span><p>"Wake up to nature.<br><em>Walk into abundance.</em>"</p></div>
+    <div class="lsimg"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Indian village farm"></div>
+    <div class="lsimg"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&q=80" alt="Fresh vegetables"></div>
+    <div class="lstxt alt"><p>"Live differently.<br><em>Leave something real</em><br>for your children."</p></div>
+  </div>
+</section>
+ 
+<!-- ═══ S13: CTA ═══ -->
+<section id="cta">
+  <div class="cta-inner">
+    <span class="lbl lbl-lt r">Early Investor Invitation</span>
+    <div class="cta-urg r d1"><div class="dot"></div>Limited Farm Estates Available · Early Investors Gain Maximum Advantage</div>
+    <h2 class="ttl ttl-lt r d2" style="font-size:clamp(2.2rem,5.5vw,4.3rem)">Own Your Farm.<br><em>Access a Living Ecosystem.</em></h2>
+    <p class="lead lead-lt r d3" style="max-width:560px;margin:20px auto 0">Be part of a future-ready nature community. Early investors enter at land cost — before the concept commands a premium. Schedule your site visit today. No commitment. Just the land, the forest, and a conversation.</p>
+    <!-- CTA buttons removed
+    <div class="cta-btns r d4">
+      <button class="btn btn-gold" onclick="openModal()">Schedule a Visit</button>
+      <a href="tel:+91 6380457450" class="btn btn-ghost">Call Now</a>
+      <a href="https://wa.me/916380457450" class="btn btn-ghost" style="border-color:rgba(255,255,255,.22)">WhatsApp Us</a>
+    </div>
+    -->
+    <div class="cta-contacts r d5">
+      <div class="cc"><div class="cc-l">Call Us</div><div class="cc-v">+91 73868 32595</div></div>
+      <div class="cc"><div class="cc-l">Email</div><div class="cc-v">amuramilk@gmail.com</div></div>
+      <div class="cc"><div class="cc-l">Location</div><div class="cc-v">Near Zaheerabad, Telangana</div></div>
+      <div class="cc"><div class="cc-l">Site Visits</div><div class="cc-v">Weekends · By Appointment</div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FINAL ACTION BUTTONS SECTION -->
+<section id="final-cta" style="background:rgba(24,36,22,0.97);padding:48px 0 36px 0;text-align:center;border-top:1px solid rgba(255,255,255,.07);">
+  <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;max-width:700px;margin:0 auto;">
+    <button class="btn btn-gold" style="min-width:180px;font-size:1rem;letter-spacing:.13em;" onclick="openModal()">Schedule a Visit</button>
+    <a href="tel:+917386832595" class="btn btn-ghost" style="min-width:160px;font-size:1rem;letter-spacing:.13em;">Call Now</a>
+    <a href="https://wa.me/917386832595" target="_blank" class="btn btn-ghost" style="min-width:160px;font-size:1rem;letter-spacing:.13em;border-color:rgba(255,255,255,.22)">WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fb">AMURA <span>AGRI-LIFE</span> FARMS</div>
+  <div class="flinks">
+    <a href="#shift">Concept</a><a href="#forest">Food Forest</a>
+    <a href="#location">Location</a><a href="#pricing">Pricing</a><a href="#cta">Contact</a>
+  </div>
+  <div class="fdisc">This brochure is for informational purposes only. Prices and inclusions are indicative and subject to change. Investment in real estate and agriculture involves risk. Conduct independent due diligence. RERA details provided on formal agreement. Images are illustrative. © 2025 Amura Agri-Life Farms.</div>
+</footer>
+ 
+<!-- STICKY CALL & BOOK BAR -->
+<div class="sbar-btn">
+  <a href="tel:+917386832595" class="sbar-call"><span>📞</span>CALL</a>
+  <button class="sbar-book" onclick="openModal()">BOOK SITE VISIT</button>
+</div>
+ 
+<!-- MODAL -->
+<div class="mover" id="mover">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal()">✕</button>
+    <div id="fArea">
+      <h3>Book a Site Visit</h3>
+      <p class="msub">Fill in your details and our team will reach out within 24 hours to schedule your personalised visit to Amura Agri-Life Farms.</p>
+      <form id="visitForm" onsubmit="submitForm(); return false;">
+        <div class="fg"><label>Full Name *</label><input type="text" id="fn" placeholder="Your name" required></div>
+        <div class="fg"><label>Mobile Number</label><input type="tel" id="fp" placeholder="" required style="background:#fff;"></div>
+        <div class="frow">
+          <div class="fg"><label>Preferred Visit Date</label><input type="date" id="fd"></div>
+          <div class="fg"><label>Interest Level</label>
+            <select id="fi"><option value="">Select...</option><option>Just exploring</option><option>Seriously interested</option><option>Ready to invest</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Message (optional)</label><textarea id="fm" placeholder="Any questions or preferences..."></textarea></div>
+        <button class="fsubmit" type="submit">Schedule My Visit →</button>
+        <p style="font-size:.7rem;color:var(--tlt);margin-top:12px;text-align:center">No commitment. Our team will call you to confirm details.</p>
+      </form>
+    </div>
+    <div class="fsuccess" id="fSuccess">
+      <div class="fsi">🌱</div>
+      <h4>Thank You!</h4>
+      <p>Your visit request has been received. Our team will call you within 24 hours to schedule your personalised site visit to Amura Agri-Life Farms.</p>
+    </div>
+  </div>
+</div>
+ 
+<script>
+/* CURSOR */
+const cDot=document.getElementById('cDot'),cRing=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){
+  rx+=(mx-rx)*.14;ry+=(my-ry)*.14;
+  if(cDot){cDot.style.left=mx+'px';cDot.style.top=my+'px'}
+  if(cRing){cRing.style.left=rx+'px';cRing.style.top=ry+'px'}
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.fc,.nc,.wc,.dc,.ff').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{if(cRing)cRing.style.transform='translate(-50%,-50%) scale(1.7)'});
+  el.addEventListener('mouseleave',()=>{if(cRing)cRing.style.transform='translate(-50%,-50%) scale(1)'});
+});
+ 
+/* NAVBAR */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',window.scrollY>60);
+  // active nav
+  const secs=['shift','concept','forest','farmlife','oilmill','location','nature','estate','pricing','why','lifestyle','cta'];
+  let cur='';
+  secs.forEach(id=>{const s=document.getElementById(id);if(s&&window.scrollY>=s.offsetTop-140)cur=id});
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--glt)':''});
+});
+ 
+/* MOBILE NAV */
+function openMNav(){document.getElementById('mnav').classList.add('open');document.getElementById('nov').classList.add('show');document.body.style.overflow='hidden'}
+function closeMNav(){document.getElementById('mnav').classList.remove('open');document.getElementById('nov').classList.remove('show');document.body.style.overflow=''}
+ 
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -48px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+ 
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+ 
+/* MODAL */
+function openModal(){document.getElementById('mover').classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('mover').classList.remove('show');document.body.style.overflow=''}
+document.getElementById('mover').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function submitForm(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const d=document.getElementById('fd').value.trim();
+  const l=document.getElementById('fi').value;
+  const m=document.getElementById('fm').value.trim();
+  if(!n||!p){alert('Please enter your name and phone number.');return}
+
+  // Send to backend for SMS
+  fetch('/api/enquiry', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: n,
+      phone: p,
+      visitDate: d,
+      interestLevel: l,
+      message: m
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    // WhatsApp to admin from user
+    const waMsg = encodeURIComponent(`Dear Amura Agri-Life Team,\n\nI am interested in visiting your farm. Please find my details below:\n\nName: ${n}\nPhone: ${p}\nPreferred Date: ${d || 'Not specified'}\nInterest Level: ${l}\nMessage: ${m}\n\nLooking forward to your response.\n\nBest regards,\n${n}`);
+    window.open(`https://wa.me/917386832595?text=${waMsg}`, '_blank');
+    alert('Thank you! Your request has been submitted.');
+    closeModal();
+  })
+  .catch(()=>{
+    alert('There was an error submitting your request. Please try again.');
+  });
+}
+</script>
+</body>
+</html>

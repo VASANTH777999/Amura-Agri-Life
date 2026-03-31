@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050d05"/>
+      <stop offset="45%" stop-color="#0a1f0a"/>
+      <stop offset="75%" stop-color="#1a3510"/>
+      <stop offset="100%" stop-color="#2d5020"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="70%" cy="18%" r="15%">
+      <stop offset="0%" stop-color="#f5f0d8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f5f0d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="horizonGlow" cx="50%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#4a8030" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#4a8030" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Stars -->
+  <g fill="#f5f0d8" opacity="0.5">
+    <circle cx="120" cy="80" r="1.2"/><circle cx="280" cy="45" r="0.8"/><circle cx="420" cy="100" r="1"/>
+    <circle cx="560" cy="55" r="1.3"/><circle cx="700" cy="90" r="0.7"/><circle cx="850" cy="35" r="1.1"/>
+    <circle cx="980" cy="75" r="0.9"/><circle cx="1100" cy="50" r="1.2"/><circle cx="1250" cy="95" r="0.8"/>
+    <circle cx="1380" cy="40" r="1"/><circle cx="1520" cy="70" r="1.3"/><circle cx="1660" cy="30" r="0.8"/>
+    <circle cx="1800" cy="85" r="1"/><circle cx="200" cy="150" r="0.7"/><circle cx="380" cy="170" r="1"/>
+    <circle cx="620" cy="140" r="0.8"/><circle cx="780" cy="180" r="1.2"/><circle cx="1050" cy="155" r="0.9"/>
+    <circle cx="1300" cy="130" r="1"/><circle cx="1550" cy="160" r="0.7"/><circle cx="1750" cy="145" r="1.1"/>
+    <circle cx="90" cy="200" r="0.9"/><circle cx="470" cy="220" r="1"/><circle cx="930" cy="210" r="0.8"/>
+    <circle cx="1170" cy="230" r="1.2"/><circle cx="1440" cy="200" r="0.9"/><circle cx="1870" cy="190" r="1"/>
+  </g>
+
+  <!-- Moon -->
+  <circle cx="1340" cy="160" r="55" fill="#f5f0d8" opacity="0.35" filter="url(#blur1)"/>
+  <circle cx="1340" cy="160" r="35" fill="#f5f0d8" opacity="0.5"/>
+  <rect width="1920" height="1080" fill="url(#moonGlow)"/>
+
+  <!-- Far hills -->
+  <ellipse cx="960" cy="820" rx="1400" ry="300" fill="#0f2010" opacity="0.9"/>
+  <ellipse cx="200" cy="840" rx="500" ry="240" fill="#0a1a0a" opacity="0.8"/>
+  <ellipse cx="1700" cy="830" rx="450" ry="220" fill="#0a1a0a" opacity="0.8"/>
+
+  <!-- Mid hills -->
+  <path d="M0,780 Q200,720 400,760 Q600,800 800,740 Q1000,680 1200,730 Q1400,780 1600,740 Q1800,700 1920,750 L1920,1080 L0,1080 Z" fill="#1a3010"/>
+  <path d="M0,830 Q300,790 600,820 Q900,850 1200,800 Q1500,750 1920,820 L1920,1080 L0,1080 Z" fill="#1e3814"/>
+
+  <!-- Tree silhouettes left -->
+  <rect x="40" y="600" width="16" height="230" fill="#070f07"/>
+  <ellipse cx="48" cy="570" rx="48" ry="90" fill="#0a1508"/>
+  <rect x="110" y="630" width="13" height="200" fill="#070f07"/>
+  <ellipse cx="116" cy="603" rx="38" ry="72" fill="#0c1a0a"/>
+  <rect x="175" y="615" width="16" height="215" fill="#070f07"/>
+  <ellipse cx="183" cy="583" rx="50" ry="88" fill="#0a1508"/>
+  <rect x="255" y="650" width="12" height="185" fill="#070f07"/>
+  <ellipse cx="261" cy="625" rx="32" ry="60" fill="#0c1a0a"/>
+
+  <!-- Tree silhouettes right -->
+  <rect x="1640" y="610" width="16" height="220" fill="#070f07"/>
+  <ellipse cx="1648" cy="578" rx="48" ry="88" fill="#0a1508"/>
+  <rect x="1710" y="635" width="13" height="195" fill="#070f07"/>
+  <ellipse cx="1716" cy="608" rx="38" ry="70" fill="#0c1a0a"/>
+  <rect x="1775" y="620" width="16" height="210" fill="#070f07"/>
+  <ellipse cx="1783" cy="588" rx="50" ry="88" fill="#0a1508"/>
+  <rect x="1855" y="645" width="12" height="190" fill="#070f07"/>
+  <ellipse cx="1861" cy="620" rx="34" ry="62" fill="#0c1a0a"/>
+
+  <!-- Ground paths / fields -->
+  <rect y="880" width="1920" height="200" fill="#162810"/>
+
+  <!-- Field stripes (path illusion) -->
+  <path d="M0,900 Q480,870 960,900 Q1440,930 1920,890 L1920,920 Q1440,960 960,930 Q480,900 0,930 Z" fill="#1e3c14" opacity="0.5"/>
+  <path d="M0,940 Q480,910 960,940 Q1440,970 1920,930 L1920,960 Q1440,990 960,960 Q480,930 0,960 Z" fill="#1e3c14" opacity="0.4"/>
+
+  <!-- Horizon glow -->
+  <rect width="1920" height="1080" fill="url(#horizonGlow)"/>
+
+  <!-- Final dark overlay for text legibility -->
+  <rect width="1920" height="1080" fill="rgba(4,12,4,0.38)"/>
+</svg>

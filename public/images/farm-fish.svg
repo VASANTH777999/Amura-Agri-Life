@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a8ab0"/>
+      <stop offset="100%" stop-color="#7abcd8"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a7a9a"/>
+      <stop offset="40%" stop-color="#1a5a7a"/>
+      <stop offset="100%" stop-color="#0a3a5a"/>
+    </linearGradient>
+    <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a7a3a"/>
+      <stop offset="100%" stop-color="#2a4a1a"/>
+    </linearGradient>
+    <radialGradient id="reflection" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#60b8e0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#60b8e0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="800" height="200" fill="url(#sky)"/>
+  <!-- Clouds -->
+  <ellipse cx="180" cy="70" rx="75" ry="22" fill="white" opacity="0.75"/>
+  <ellipse cx="220" cy="58" rx="52" ry="20" fill="white" opacity="0.75"/>
+  <ellipse cx="135" cy="76" rx="40" ry="16" fill="white" opacity="0.6"/>
+  <ellipse cx="620" cy="90" rx="60" ry="18" fill="white" opacity="0.6"/>
+  <ellipse cx="655" cy="78" rx="42" ry="16" fill="white" opacity="0.6"/>
+  <!-- Sky reflection sun -->
+  <circle cx="650" cy="60" r="35" fill="#ffe082" opacity="0.7"/>
+  <circle cx="650" cy="60" r="55" fill="#ffe082" opacity="0.15"/>
+  <!-- Bank top (grass) -->
+  <ellipse cx="400" cy="210" rx="520" ry="60" fill="#4a7a3a"/>
+  <!-- Water -->
+  <ellipse cx="400" cy="320" rx="380" ry="130" fill="url(#water)"/>
+  <!-- Water reflection glow -->
+  <ellipse cx="400" cy="300" rx="380" ry="130" fill="url(#reflection)"/>
+  <!-- Water ripples -->
+  <ellipse cx="400" cy="300" rx="300" ry="30" fill="none" stroke="#60b8e0" stroke-width="1.5" opacity="0.3"/>
+  <ellipse cx="400" cy="300" rx="220" ry="22" fill="none" stroke="#60b8e0" stroke-width="1" opacity="0.25"/>
+  <ellipse cx="400" cy="300" rx="140" ry="14" fill="none" stroke="#60b8e0" stroke-width="1" opacity="0.2"/>
+  <ellipse cx="250" cy="350" rx="30" ry="8" fill="none" stroke="#80c8e8" stroke-width="1" opacity="0.4"/>
+  <ellipse cx="580" cy="340" rx="25" ry="7" fill="none" stroke="#80c8e8" stroke-width="1" opacity="0.4"/>
+  <!-- Lily pads -->
+  <ellipse cx="250" cy="330" rx="28" ry="18" fill="#3a7a28" opacity="0.85"/>
+  <ellipse cx="270" cy="348" rx="22" ry="14" fill="#2a6a1a" opacity="0.85"/>
+  <path d="M250,330 L262,312" stroke="#2a6a1a" stroke-width="2" fill="none" opacity="0.6"/>
+  <circle cx="262" cy="310" r="6" fill="#e06090" opacity="0.7"/>
+  <ellipse cx="540" cy="345" rx="25" ry="16" fill="#3a7a28" opacity="0.85"/>
+  <ellipse cx="558" cy="335" rx="20" ry="13" fill="#2a6a1a" opacity="0.85"/>
+  <path d="M540,335 L552,318" stroke="#2a6a1a" stroke-width="2" fill="none" opacity="0.6"/>
+  <circle cx="553" cy="316" r="5" fill="#e06090" opacity="0.65"/>
+  <!-- Reeds left -->
+  <line x1="100" y1="420" x2="105" y2="230" stroke="#6a8a30" stroke-width="3"/>
+  <line x1="115" y1="415" x2="118" y2="235" stroke="#6a8a30" stroke-width="2.5"/>
+  <line x1="130" y1="420" x2="134" y2="240" stroke="#6a8a30" stroke-width="2.5"/>
+  <ellipse cx="105" cy="225" rx="5" ry="20" fill="#5a6030"/>
+  <ellipse cx="118" cy="230" rx="4" ry="16" fill="#5a6030"/>
+  <ellipse cx="134" cy="235" rx="4" ry="16" fill="#5a6030"/>
+  <!-- Reeds right -->
+  <line x1="680" y1="415" x2="676" y2="235" stroke="#6a8a30" stroke-width="3"/>
+  <line x1="695" y1="420" x2="692" y2="240" stroke="#6a8a30" stroke-width="2.5"/>
+  <line x1="708" y1="412" x2="706" y2="245" stroke="#6a8a30" stroke-width="2.5"/>
+  <ellipse cx="676" cy="230" rx="5" ry="18" fill="#5a6030"/>
+  <ellipse cx="692" cy="235" rx="4" ry="16" fill="#5a6030"/>
+  <!-- Fish visible near surface -->
+  <ellipse cx="360" cy="295" rx="18" ry="7" fill="#f08030" opacity="0.55"/>
+  <polygon points="342,295 332,289 332,301" fill="#f08030" opacity="0.55"/>
+  <ellipse cx="460" cy="310" rx="14" ry="5" fill="#f0c040" opacity="0.45"/>
+  <polygon points="446,310 438,305 438,315" fill="#f0c040" opacity="0.45"/>
+  <!-- Bank / ground -->
+  <path d="M0,420 Q200,390 400,420 Q600,450 800,410 L800,500 L0,500 Z" fill="url(#bank)"/>
+  <!-- Grass details -->
+  <g stroke="#5a9a38" stroke-width="2" opacity="0.7">
+    <line x1="50" y1="420" x2="44" y2="398"/><line x1="50" y1="420" x2="56" y2="398"/>
+    <line x1="155" y1="412" x2="149" y2="390"/><line x1="155" y1="412" x2="161" y2="390"/>
+    <line x1="640" y1="415" x2="634" y2="393"/><line x1="640" y1="415" x2="646" y2="393"/>
+    <line x1="740" y1="418" x2="734" y2="396"/><line x1="740" y1="418" x2="746" y2="396"/>
+  </g>
+  <!-- Dark overlay bottom -->
+  <rect y="430" width="800" height="70" fill="rgba(10,30,20,0.5)"/>
+  <rect width="800" height="500" fill="rgba(5,20,30,0.15)"/>
+</svg>

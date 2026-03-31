@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87ceeb"/>
+      <stop offset="100%" stop-color="#b8e4f8"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6a3e20"/>
+      <stop offset="100%" stop-color="#4a2810"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="80%" cy="20%" r="18%">
+      <stop offset="0%" stop-color="#ffe082" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffe082" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="800" height="250" fill="url(#sky)"/>
+  <rect width="800" height="250" fill="url(#sun)"/>
+  <circle cx="640" cy="75" r="40" fill="#ffe082" opacity="0.9"/>
+  <circle cx="640" cy="75" r="62" fill="#ffe082" opacity="0.18"/>
+  <!-- Clouds -->
+  <ellipse cx="200" cy="70" rx="70" ry="21" fill="white" opacity="0.8"/>
+  <ellipse cx="240" cy="58" rx="50" ry="19" fill="white" opacity="0.8"/>
+  <ellipse cx="420" cy="100" rx="55" ry="17" fill="white" opacity="0.6"/>
+  <!-- Tree line background -->
+  <ellipse cx="400" cy="255" rx="520" ry="60" fill="#3a6a20"/>
+  <!-- Path between rows -->
+  <rect y="250" width="800" height="250" fill="url(#soil)"/>
+  <!-- Path/walkway -->
+  <path d="M380,250 L360,500 L440,500 L420,250 Z" fill="#8a5030" opacity="0.6"/>
+  <!-- Garden rows - dark soil between rows -->
+  <rect y="260" width="800" height="18" fill="#5a3018" opacity="0.8"/>
+  <rect y="298" width="800" height="18" fill="#5a3018" opacity="0.8"/>
+  <rect y="336" width="800" height="18" fill="#5a3018" opacity="0.8"/>
+  <rect y="374" width="800" height="18" fill="#5a3018" opacity="0.8"/>
+  <rect y="412" width="800" height="18" fill="#5a3018" opacity="0.8"/>
+  <rect y="450" width="800" height="18" fill="#5a3018" opacity="0.8"/>
+  <!-- Leafy vegetables on rows - left side -->
+  <g opacity="0.9">
+    <!-- Row 1 plants -->
+    <ellipse cx="60" cy="262" rx="18" ry="12" fill="#3a8a20"/>
+    <ellipse cx="100" cy="260" rx="20" ry="13" fill="#4a9a28"/>
+    <ellipse cx="145" cy="263" rx="17" ry="11" fill="#3a8a20"/>
+    <ellipse cx="188" cy="260" rx="21" ry="13" fill="#50a030"/>
+    <ellipse cx="235" cy="262" rx="18" ry="12" fill="#3a8a20"/>
+    <ellipse cx="278" cy="260" rx="20" ry="13" fill="#4a9a28"/>
+    <!-- Row 2 plants -->
+    <ellipse cx="60" cy="300" rx="16" ry="22" fill="#50a830"/>
+    <ellipse cx="96" cy="298" rx="17" ry="24" fill="#3a9020"/>
+    <ellipse cx="135" cy="301" rx="15" ry="22" fill="#50a830"/>
+    <ellipse cx="172" cy="298" rx="18" ry="24" fill="#3a9020"/>
+    <ellipse cx="212" cy="300" rx="16" ry="22" fill="#50a830"/>
+    <ellipse cx="250" cy="298" rx="17" ry="23" fill="#3a9020"/>
+    <!-- Row 3 - taller plants like tomatoes with stakes -->
+    <line x1="72" y1="340" x2="72" y2="292" stroke="#8a6030" stroke-width="2"/>
+    <line x1="108" y1="340" x2="108" y2="292" stroke="#8a6030" stroke-width="2"/>
+    <line x1="148" y1="340" x2="148" y2="292" stroke="#8a6030" stroke-width="2"/>
+    <ellipse cx="72" cy="308" rx="14" ry="20" fill="#4a9828"/>
+    <ellipse cx="108" cy="310" rx="13" ry="19" fill="#4a9828"/>
+    <ellipse cx="148" cy="308" rx="14" ry="20" fill="#4a9828"/>
+    <circle cx="75" cy="318" r="5" fill="#e03020" opacity="0.8"/>
+    <circle cx="68" cy="305" r="4" fill="#e03020" opacity="0.7"/>
+    <circle cx="112" cy="312" r="5" fill="#e03020" opacity="0.8"/>
+  </g>
+  <!-- Right side - different crops -->
+  <g opacity="0.85">
+    <ellipse cx="460" cy="262" rx="22" ry="14" fill="#30a830"/>
+    <ellipse cx="508" cy="260" rx="24" ry="15" fill="#3ab838"/>
+    <ellipse cx="556" cy="262" rx="22" ry="14" fill="#30a830"/>
+    <ellipse cx="604" cy="260" rx="23" ry="15" fill="#3ab838"/>
+    <ellipse cx="652" cy="262" rx="21" ry="13" fill="#30a830"/>
+    <ellipse cx="700" cy="260" rx="24" ry="14" fill="#3ab838"/>
+    <ellipse cx="748" cy="262" rx="20" ry="13" fill="#30a830"/>
+    <!-- Leafy greens row 2 right -->
+    <ellipse cx="460" cy="302" rx="20" ry="26" fill="#28a020"/>
+    <ellipse cx="500" cy="300" rx="22" ry="28" fill="#30b028"/>
+    <ellipse cx="542" cy="302" rx="20" ry="26" fill="#28a020"/>
+    <ellipse cx="584" cy="300" rx="22" ry="27" fill="#30b028"/>
+    <ellipse cx="626" cy="302" rx="20" ry="26" fill="#28a020"/>
+    <ellipse cx="668" cy="300" rx="21" ry="27" fill="#30b028"/>
+    <ellipse cx="710" cy="302" rx="20" ry="26" fill="#28a020"/>
+    <ellipse cx="752" cy="300" rx="19" ry="25" fill="#30b028"/>
+  </g>
+  <!-- Watering can hint -->
+  <rect x="738" y="340" width="40" height="30" rx="4" fill="#7a9aaa" opacity="0.7"/>
+  <path d="M738,348 Q720,340 710,355" stroke="#7a9aaa" stroke-width="3" fill="none" opacity="0.7"/>
+  <!-- Dark overlay bottom -->
+  <rect y="430" width="800" height="70" fill="rgba(20,10,5,0.5)"/>
+  <rect width="800" height="500" fill="rgba(10,20,5,0.15)"/>
+</svg>
